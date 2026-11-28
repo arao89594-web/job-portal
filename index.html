@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Find & Apply for Jobs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="navbar">
+            <div class="logo">JobPortal</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#jobs">Jobs</a></li>
+                <li><a href="#post-job">Post a Job</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero / Home Section -->
+    <section id="home" class="hero">
+        <h1>Find Your Dream Job Today</h1>
+        <p>Connecting candidates with top hiring employers</p>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search job title or keyword...">
+            <button onclick="searchJobs()">Search</button>
+        </div>
+    </section>
+
+    <!-- Job Listings Section -->
+    <section id="jobs" class="container">
+        <h2>Featured Job Listings</h2>
+        <div id="jobList" class="job-grid">
+            <!-- Dynamic Job Cards will appear here via JS -->
+        </div>
+    </section>
+
+    <!-- Employer Job Post Form Section -->
+    <section id="post-job" class="container bg-light">
+        <h2>Employers: Post a Job Opening</h2>
+        <form id="jobForm" onsubmit="handlePostJob(event)">
+            <input type="text" id="company" placeholder="Company Name" required>
+            <input type="text" id="title" placeholder="Job Title" required>
+            <input type="text" id="location" placeholder="Location (e.g. Remote / Delhi)" required>
+            <textarea id="description" placeholder="Job Description" rows="4" required></textarea>
+            <button type="submit" class="btn">Post Job</button>
+        </form>
+    </section>
+
+    <!-- Modal for Applying (Application Form) -->
+    <div id="applyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modalJobTitle">Apply for Position</h3>
+            <form id="applyForm" onsubmit="handleApply(event)">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <label>Upload Resume (PDF/DOC):</label>
+                <input type="file" required>
+                <button type="submit" class="btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 JobPortal. Built for CodSoft Internship Task.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
